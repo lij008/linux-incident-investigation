@@ -29,6 +29,18 @@ sudo apt update
 sudo apt install -y git python3 apache2 openssh-server iproute2 procps lsof util-linux kmod tcpdump
 ```
 
+Enable and start Apache and SSH services
+
+```bash
+sudo systemctl enable --now apache2 ssh
+```
+
+Verify that both services are running:
+
+```bash
+sudo systemctl status apache2 ssh --no-pager
+```
+
 ### 2. Download the source code
 
 ```bash
