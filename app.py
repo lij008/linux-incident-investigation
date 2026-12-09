@@ -301,8 +301,15 @@ class AdminGuard:
             return 200,'OK'
 
 class LabServer(ThreadingHTTPServer):
-    def __init__(self,address,handler):
-        super().__init__(address,handler);self.cache=EvidenceCache();self.guard=AdminGuard(os.environ.get('INCIDENT_RESET_PASSWORD',''))
+    def __init__(self, address, handler):
+        super().__init__(address, handler)
+        self.cache = EvidenceCache()
+        self.guard = AdminGuard(os.environ.get('INCIDENT_RESET_PASSWORD', ''))
+
+    def handle_error(self, request, client_address):
+        if isinstance(sys.exc_info()[1], (ConnectionResetError, BrokenPipeError)):
+            return
+        super().handle_error(request, client_address)
 
 class Handler(BaseHTTPRequestHandler):
     def send(self,body,typ='application/json',status=200):
