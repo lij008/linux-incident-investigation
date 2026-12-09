@@ -54,12 +54,12 @@ class LabTests(unittest.TestCase):
  def test_admin_http(self):
   s=LabServer(('127.0.0.1',0),Handler);s.guard=AdminGuard('test-secret');s.engine=Engine(':memory:');t=threading.Thread(target=s.serve_forever,daemon=True);t.start();base='http://127.0.0.1:'+str(s.server_port)
   try:
-   req=urllib.request.Request(base+'/',headers={'Host':'10.0.40.86:8080'});self.assertEqual(urllib.request.urlopen(req).status,200)
+   req=urllib.request.Request(base+'/',headers={'Host':'192.0.2.1:8080'});self.assertEqual(urllib.request.urlopen(req).status,200)
    def post(action,pw):return urllib.request.urlopen(urllib.request.Request(base+'/api/admin/'+action,data=json.dumps({'password':pw}).encode(),headers={'Content-Type':'application/json'}))
    with self.assertRaises(urllib.error.HTTPError) as err:post('reset','wrong')
    self.assertEqual(err.exception.code,403);self.assertFalse(s.engine.reset_pending)
    self.assertEqual(post('reset','test-secret').status,202);self.assertTrue(s.engine.reset_pending)
    self.assertEqual(post('clear','test-secret').status,200)
   finally:s.shutdown();s.server_close();s.engine.db.close()
- def test_missing(self):self.assertEqual(run('no-such-command-cis2051')['status'],'Unavailable')
+ def test_missing(self):self.assertEqual(run('no-such-command')['status'],'Unavailable')
 if __name__=='__main__':unittest.main()
