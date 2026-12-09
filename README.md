@@ -78,6 +78,55 @@ This enables the collection of inbound IPv4 TCP connection attempts. Historical 
 
 Press Ctrl+C to stop network capture.
 
+
+## Incident Simulation Scripts
+
+Two additional scripts are provided to generate security events for incident investigation.
+
+### HTTP Request Test (http_test.py)
+
+Generates concurrent HTTP requests to test web server activity and HTTP request-rate detection.
+
+Install the dependency:
+
+```bash
+sudo apt install -y python3-aiohttp
+```
+
+Usage:
+
+```bash
+python3 http_test.py 192.0.2.10
+```
+
+The test runs for 30 seconds with 10 concurrent workers.
+
+
+### SSH Authentication Test (hydra_ssh.sh)
+
+Uses Hydra to generate SSH authentication attempts for testing failed login monitoring and security alerts.
+
+Requires Hydra and the Metasploit password wordlist on Kali Linux.
+
+Usage:
+
+```bash
+chmod +x hydra_ssh.sh
+./hydra_ssh.sh TARGET_IP
+```
+
+Replace `TARGET_IP` with the IP address of your authorised lab VM.
+
+Press Ctrl+C to stop the test.
+
+Only use this script within an authorised and isolated laboratory environment.
+
+
+### Security Notice
+
+These scripts are intended for educational purposes and must only be used within authorised and isolated laboratory environments.
+
+
 ## Security Notice
 
 This tool is intended for educational purposes, authorised security monitoring and incident investigation.
