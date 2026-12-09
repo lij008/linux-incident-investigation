@@ -127,9 +127,6 @@ Only use this script within an authorised and isolated laboratory environment.
 These scripts are intended for educational purposes and must only be used within authorised and isolated laboratory environments.
 
 
-## Security Notice
-
-This tool is intended for educational purposes, authorised security monitoring and incident investigation.
 
 Only monitor systems and networks that you are authorised to access. Do not expose the dashboard directly to the public internet.
 
