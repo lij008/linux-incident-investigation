@@ -108,9 +108,9 @@ sudo apt install -y python3-aiohttp
 Usage:
 
 ```bash
-python3 http_test.py 192.0.2.10
+python3 http_test.py TARGET_IP
 ```
-
+Replace `TARGET_IP` with the IP address of your authorised lab VM.
 The test runs for 30 seconds with 10 concurrent workers.
 
 
